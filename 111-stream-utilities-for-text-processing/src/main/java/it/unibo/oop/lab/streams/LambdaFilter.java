@@ -7,8 +7,11 @@ import java.awt.GridLayout;
 import java.awt.LayoutManager;
 import java.awt.Toolkit;
 import java.io.Serial;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 import java.util.function.Function;
+import java.util.stream.Stream;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -41,7 +44,18 @@ public final class LambdaFilter extends JFrame {
         /**
          * Commands.
          */
-        IDENTITY("No modifications", Function.identity());
+        IDENTITY("No modifications", Function.identity()),
+        LOWERCASE("Convert to lower case", String::toLowerCase),
+        CHARCOUNT("Count characters number", str -> ((Long) str.chars().count()).toString()),
+        LINECOUNT("Count lines number", str -> ((Long) str.lines().count()).toString()),
+        WORDSLIST("List all the words in alphabrtical order", str -> {
+            return Stream.of(str.split("[ \n]")).toList().toString();
+        }),
+        WORDSCOUNT("Write the count for each word", str -> {
+            final Map<String, Integer> countMap = new HashMap<>();
+            Stream.of(str.split("[ \n]")).forEach(e -> countMap.merge(e, 1, (oldValue, addValue) -> oldValue + addValue));
+            return countMap.toString();
+        });
 
         private final String commandName;
         private final Function<String, String> fun;
