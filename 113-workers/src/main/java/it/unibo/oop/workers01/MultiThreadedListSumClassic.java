@@ -85,10 +85,13 @@ public final class MultiThreadedListSumClassic implements SumList {
             thread.start();
         }
 
+        // join è per aspettare la fine del thread
         void join() throws InterruptedException {
             thread.join();
         }
 
+        // synchronized è come un semaforo che ferma
+        // tutti gli altri metodi che cambiano questo oggeto
         @Override
         public synchronized void run() {
             // Println used to show the working ranges for debugging purposes
@@ -106,6 +109,5 @@ public final class MultiThreadedListSumClassic implements SumList {
         synchronized long getResult() {
             return this.res;
         }
-
     }
 }
